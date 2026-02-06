@@ -2,6 +2,9 @@
 defineProps<{
   msg: string
 }>()
+import * as Sentry from "@sentry/vue";
+
+Sentry.logger.info('User triggered test log', { log_source: 'sentry_test' })  
 </script>
 
 <template>
