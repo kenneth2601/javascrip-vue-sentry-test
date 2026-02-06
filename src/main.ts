@@ -33,3 +33,6 @@ app.use(createPinia())
 app.use(router)
 
 app.mount('#app')
+  // Send a test metric before calling undefined function
+  Sentry.metrics.count('test_counter', 1);
+  myUndefinedFunction()
