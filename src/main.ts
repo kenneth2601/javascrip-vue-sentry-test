@@ -16,7 +16,14 @@ Sentry.init({
   sendDefaultPii: true,
   integrations: [
     Sentry.browserTracingIntegration({ router }),
-    Sentry.replayIntegration()
+    Sentry.replayIntegration(),
+    Sentry.feedbackIntegration({
+      // Additional SDK configuration goes in here, for example:
+      colorScheme: "system",
+      isNameRequired: true,
+      isEmailRequired: true,
+    }),
+    Sentry.consoleLoggingIntegration({ levels: ["log", "warn", "error"] })
   ],
   // Tracing
   tracesSampleRate: 1.0, // Capture 100% of the transactions
@@ -31,8 +38,5 @@ Sentry.init({
 
 app.use(createPinia())
 app.use(router)
-
+Sentry.metrics.count('test_counter', 1);
 app.mount('#app')
-  // Send a test metric before calling undefined function
-  Sentry.metrics.count('test_counter', 1);
-  myUndefinedFunction()
